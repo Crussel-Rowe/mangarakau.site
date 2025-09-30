@@ -1,0 +1,746 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    touch-action: manipulation;
+}
+
+@font-face {
+    font-family: 'MesloL-Regular'; /* This is the name you'll use in your CSS */
+    src: url('fonts/MesloL-Regular.ttf') format('truetype'); /* This is the path to the font file */
+    font-family: 'Icky Ticket Mono'; /* This is the name you'll use in your CSS */
+    src: url('fonts/IckyticketMono-nKpJ.ttf') format('truetype'); /* This is the path to the font file */
+    font-family: 'MesloLGS NF, Italic'; /* This is the name you'll use in your CSS */
+    src: url('fonts/MesloL-Italic.ttf') format('truetype'); /* This is the path to the font file */
+    font-family: 'MesloL-Bold-Italic'; /* This is the name you'll use in your CSS */
+    src: url('fonts/MesloL-Bold-Italic.ttf') format('truetype'); /* This is the path to the font file */
+    font-family: 'Icky Ticket Mono'; /* This is the name you'll use in your CSS */
+    src: url('fonts/IckyticketMono-nKpJ.ttf') format('truetype'); /* This is the path to the font file */
+    font-family: 'Fogle Hunter'; /* This is the name you'll use in your CSS */
+    src: url('fonts/FogleHunterRegular-gJ15.ttf') format('truetype'); /* This is the path to the font file */
+    font-family: 'MesloL-Bold'; /* This is the name you'll use in your CSS */
+    src: url('fonts/MesloL-Bold.ttf') format('truetype'); /* This is the path to the font file */
+}
+
+
+body {
+    font-family: 'MesloL-Regular', Tahoma, Geneva, Verdana, sans-serif;
+    background: #202020;
+    overflow-x: hidden;
+    background-image: url("crinkle_blk_bg.webp");
+    background-repeat: repeat;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(135deg, #000000 0%, #777777 100%);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+    z-index: 1000;
+    padding: 2rem 0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar.open {
+    transform: translateX(0);
+}
+
+.sidebar-header {
+    padding: 0 2rem 2rem 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 2rem;
+}
+
+.sidebar-header h2 {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 300;
+}
+
+.nav-links {
+    list-style: none;
+}
+
+.nav-links li {
+    
+    margin: 0.5rem 0;
+}
+
+.nav-links a {
+    font-family: "Bungee Inline", sans-serif;
+    display: block;
+    color: rgb(54, 54, 54);
+    text-decoration: none;
+    padding: 1rem 2rem;
+    transition: all 0.2s ease;
+    border-left: 4px solid transparent;
+    text-shadow: -5px 0 7px #fff67286,
+               +5px 0 5px #ffffff8e,
+               -7px 0 10px #ffffff79,
+               +12px 0 15px #00aaff80,
+               -10px 0 20px #00aaff85;
+    
+}
+
+.nav-links a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-left-color: white;
+    color: rgb(167, 167, 167);
+}
+
+/* Overlay for mobile when sidebar is open */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Main Container */
+.main-container {
+    min-height: 100vh;
+    transition: margin-left 0.3s ease;
+}
+
+/* Top Bar with Hamburger */
+.top-bar {
+    position: sticky;
+    top: 0;
+    background: rgb(31, 31, 31);
+    color:white;
+    padding: 1rem 1.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hamburger {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 4px;
+    transition: background 0.2s ease;
+    color: white;
+}
+
+.hamburger:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+    font-family: "Codystar", sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: white;
+}
+
+/* Content Area */
+.content {
+    position: relative;
+}
+
+
+/* Replace your existing .header-image with this: */
+.header-image {
+    width: calc(100% + 40px); /* Extends beyond content wrapper */
+    height: 300px;
+    object-fit: cover;
+    display: block;
+    position: relative;
+    z-index: 1;
+    /* Negative margins to allow frame intrusion AND break out of container */
+    margin: -60px -20px 0 -20px; /* Increased negative top margin */
+    left: -20px; /* Pull it left to break container bounds */
+}
+
+/* Responsive fix 
+@media (max-width: 768px) {
+    .header-image {
+        width: calc(100% + 40px);
+        margin: -40px -10px 0 -10px;
+        left: -20px;
+    }
+}
+/*end of new fix*/
+
+
+.content-body {
+    padding: 2rem 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.content-section {
+    margin-bottom: 3rem;
+}
+
+.content-section h2 {
+    color: #333;
+    margin-bottom: 1rem;
+    font-size: 2rem;
+}
+
+
+
+
+.polaroid {
+    /* Replace with individual border widths: this can be used to utilise frames that have asymetrical border sizes. this is all set even tho. */
+    border-top: 30px solid;
+    border-right: 30px solid; 
+    border-bottom: 30px solid;
+    border-left: 30px solid;
+    
+    border-image-source: url(leather2.webp);
+    border-image-slice: 30 30 30 30;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 4px 6px rgba(12, 12, 12, 0.774);
+    /* We add position: relative so we can position the background inside it */
+    position: relative;
+    overflow: hidden; /* This keeps the background image from spilling out */
+    z-index: 3;
+}
+
+
+
+
+/* Use ::after pseudo-element for the true background (behind everything) */
+.polaroid::after {
+    content: '';
+    position: absolute;
+    /* Extend even further behind the entire polaroid including frame */
+    top: -40px;
+    left: -40px;
+    right: -40px;
+    bottom: -40px;
+    width: calc(100% + 80px);
+    height: calc(100% + 80px);
+    background-image: url('paper.webp');
+    opacity: 0.6;
+    border-radius: 12px; /* Optional: rounded corners for the true background */
+    z-index: -2;
+}    
+
+/* Use ::before pseudo-element for the background */
+.polaroid::before {
+    content: '';
+    position: absolute;
+    /* Extend the background beyond the content area to tuck under the frame */
+    top: -38px;
+    left: -30px;
+    right: -30px;
+    bottom: -30px;
+    /* This makes it larger than the content area by the border width */
+    width: calc(100% + 60px);
+    height: calc(100% + 60px);
+    /*place with your image file */
+    background-image: url('folder2.webp');
+    /* This sets the image to its original size */
+    background-size: auto;
+    /* This positions the image at the top left */
+    background-position: top left;
+    background-repeat: no-repeat;
+    /* You can lower the opacity to make text on top more readable */
+    opacity: 2.0;
+    /* This places the background behind everything */
+    z-index: -1;
+}
+
+/* This container ensures your text and other content sits above the background. */
+.card-content {
+    position: relative;
+    /* Add some padding to ensure content doesn't touch the edges */
+    padding: 2rem;
+    background: rgba(48, 48, 48, 0); /* Semi-transparent background for better readability */
+    border-radius: 8px;
+    z-index: 4;
+}
+
+
+/*fontsettings*/
+.bsc-p {
+    display: inline-block;
+    margin-top: 1rem;
+    font-family: 'MesloL-Regular', monospace;
+    color: #333333;
+    /*text-shadow: 1px 1px 1px rgba(36, 36, 36, 0.719);*/
+    font-size: 1.05rem;
+    padding: 0em 0em;
+}
+.mangtag { 
+    margin-top: 0rem;
+    margin-bottom: 0rem;
+    margin-left: -1.0rem;
+    font-family: "Luxurious Roman", serif;
+    font-size: 1.6rem;
+    color: #1f1f1f;
+    text-shadow: 2px 2px 1px rgba(36, 36, 36, 0.493);
+    letter-spacing: 0em;
+    padding: 0em 0em;
+}
+.weathtag { 
+    margin-top: -0.8rem;
+    margin-bottom: 0.8rem;
+    margin-left: 0rem;
+    font-family: "Luxurious Roman", serif;
+    font-size: 1.9rem;
+    color: #1f1f1f;
+    text-shadow: 2px 2px 1px rgba(36, 36, 36, 0.5);
+    letter-spacing: 0.3em; 
+    font-weight: 700;  
+}
+.tidestag {
+    margin-top: -1rem;
+    margin-bottom: 0.8rem;
+    margin-left: 0.5rem;
+    font-family: "Luxurious Roman", serif;
+    font-size: 1.9rem;
+    color: #1f1f1f;
+    text-shadow: 2px 2px 1px rgba(36, 36, 36, 0.418);
+    letter-spacing: 0.4em;
+    padding: 0em 0em;
+    font-weight: 900;
+}
+.roadstag {
+    margin-top: -1rem;
+    margin-bottom: 0.8rem;
+    margin-left: 0.5rem;
+    font-family: "Luxurious Roman", serif;
+    font-size: 1.9rem;
+    color: #1f1f1f;
+    text-shadow: 2px 2px 1px rgba(36, 36, 36, 0.418);
+    letter-spacing: 0.4em;
+    padding: 0em 0em;
+    font-weight: 700;
+}
+
+
+.blogtag {
+    margin-top: -1rem;
+    margin-bottom: 0.8rem;
+    margin-left: 0.5rem;
+    font-family: "Luxurious Roman", serif;
+    font-size: 1.9rem;
+    color: #1f1f1f;
+    text-shadow: 2px 2px 1px rgba(36, 36, 36, 0.418);
+    letter-spacing: 0.4em;
+    padding: 0em 0em;
+    font-weight: 700;
+}
+
+.contag {
+    margin-top: -1rem;
+    margin-bottom: 0.8rem;
+    margin-left: 0.0rem;
+    font-family: "Luxurious Roman", serif;
+    font-size: 1.9rem;
+    color: #1f1f1f;
+    text-shadow: 2px 2px 1px rgba(36, 36, 36, 0.418);
+    letter-spacing: 0.3em;
+    padding: 0em 0em;
+    font-weight: 700;
+}
+
+.bold {
+  font-weight: bold;
+  color: #272727;
+}
+
+
+
+
+.hme-nav {
+padding-left: 18px;
+
+letter-spacing: 1.46em;
+font-size: 1.5rem;
+font-weight: 500;
+
+}
+
+.wthr-nav {
+padding-left: 18px;
+
+letter-spacing: 0.44em;
+font-size: 1.5em;
+font-weight: 500;
+}
+
+.tides-nav {
+padding-left: 18px;
+
+letter-spacing: 1.03em;
+font-size: 1.5rem;
+font-weight: 500;
+}
+
+.roads-nav {
+padding-left: 18px;
+
+letter-spacing: 1em;
+font-size: 1.5rem;
+font-weight: 500;
+}
+
+.blog-nav {
+padding-left: 18px;
+
+letter-spacing: 1.52em;
+font-size: 1.5rem;
+font-weight: 500;
+}
+
+.con-nav {
+padding-left: 18px;
+
+letter-spacing: 0.47em;
+font-size: 1.5rem;
+font-weight: 500;
+}
+
+
+
+
+
+  /* Claude AI's pretty damn nice CSS work for the tide table. It 1-shot this. */
+        .polaroid-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            z-index: 5; /* Sits on top of card-content */
+        }
+
+        .polaroid-table th,
+        .polaroid-table td {
+            padding: 0.8rem 0.5rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            font-family: 'MesloL-Regular', monospace;
+        }
+
+        .polaroid-table th {
+            background: rgba(0, 0, 0, 0.5);
+            font-family: 'MesloL-Bold', monospace;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #6377a3;
+        }
+
+        .polaroid-table td {
+            background: rgba(255, 255, 255, 0.05);
+            transition: background 0.2s ease;
+        }
+
+        .polaroid-table tr:hover td {
+            background: rgba(255, 107, 53, 0.1);
+        }
+
+        /* Navigation controls */
+        .table-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 0;
+            padding: 0.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 6px;
+            z-index: 7;
+        }
+
+        .nav-button {
+            background: linear-gradient(135deg, #1a1924, #211d35);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'MesloL-Bold', monospace;
+            transition: transform 0.2s ease;
+            z-index: 8;
+        }
+
+        .nav-button:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .page-info {
+            color: #cccccc;
+            font-family: 'MesloL-Regular', monospace;
+        }
+
+        
+/* changes the little box at the top of the sidebar to our logo, or image or whatever.  */
+.sidebar-header img {
+    width: 100%;
+    max-width: 200px; /* Prevents it getting too big */
+    height: auto; /* Maintains aspect ratio */
+    display: block;
+    margin: 0 auto; /* Centers the image */
+}
+
+
+
+
+/* Create a header container that sits outside normal flow */
+.header-container {
+    position: relative;
+    width: 100vw;
+    height: 300px;
+    margin-left: calc(-50vw + 50%); /* Centers it and makes it full viewport width */
+    margin-bottom: 0px; /* Increased overlap for frame intrusion */
+    z-index: 1;
+}
+
+/* The pseudo-element that displays your header image */
+.header-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('coasty_header2.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 1;
+}
+
+
+
+
+
+
+
+/* ====== REPLACE YOUR CONTENT-WRAPPER SECTION ====== */
+
+/* Main content wrapper with intrusive frame */
+.content-wrapper {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 40px 40px 40px; /* Increased top padding for frame overlap */
+}
+
+/* ====== REPLACE YOUR INTRUSIVE-FRAME SECTION ====== */
+
+/* The intrusive frame that overlaps everything */
+.intrusive-frame {
+    position: absolute;
+    top: 100px; /* Negative value to intrude into header */
+    left: 30px;
+    right: 30px;
+    bottom: 20px;
+    
+    /* Your border-image setup */
+    border: 15px solid;
+    border-image-source: url('big-wood-frame.webp');
+    border-image-slice:  15 15 15;
+    border-image-repeat: stretch;
+    /* Make it non-interactive so clicks pass through */
+    pointer-events: none;
+    
+    
+    /* Sits on top of content but below interactive elements */
+    z-index: 5;
+}
+
+/* ====== MOBILE RESPONSIVE SECTION ====== */
+@media (max-width: 768px) {
+    .header-container {
+        height: 200px; /* Smaller mobile header */
+        margin-bottom: -30px; /* Much smaller negative margin */
+    }
+
+    .top-bar {
+        padding: 1rem 2rem;
+    }
+    
+    .content-wrapper {
+        padding: 0px 20px 20px 20px; /* Reduced top padding to match desktop approach */
+    }
+
+    .content-body {
+        padding: 3rem 2rem;
+    }
+    
+    .intrusive-frame {
+        border-width: 15px; /* Thinner border for mobile */
+        border-image-slice: 15 15 15 15;
+        top: 0px; /* Same as desktop - no negative intrusion needed */
+        left: 10px;
+        right: 10px;
+    }
+
+
+
+    /*Oh wow. We can copy any class property over here and tune it for mobile. That's responsive mayng. I think we can delete stuff we haven't edited. */
+    /*This is all my adaptive sizes for this moobile class.*/
+    .bsc-p {
+        display: inline-block;
+        margin-top: 1rem;
+        font-family: "Bungee Inline", sans-serif;
+        color: #333333;
+        font-size: 0.9rem;
+    
+    }
+
+    .weathtag { 
+        margin-top: -1.8rem;
+        margin-bottom: 0.8rem;
+        margin-left: -0.6rem;
+        font-family: "Bungee Inline", sans-serif;
+        font-size: 1rem;
+        color: #1f1f1f;
+        text-shadow: 1px 1px 0.5px rgba(36, 36, 36, 0.5);
+        letter-spacing: 0.3em; 
+        font-weight: 700;  
+}
+
+
+    .tidestag {
+        margin-top: -1.8rem;
+        margin-bottom: 0.8rem;
+        margin-left: -0.6rem;
+        font-family: "Bungee Inline", sans-serif;
+        font-size: 1rem;
+        color: #1f1f1f;
+        text-shadow: 1px 1px 0.5px rgba(36, 36, 36, 0.5);
+        letter-spacing: 0.4em;
+        padding: 0em 0em;
+        font-weight: 700;
+}
+
+.roadstag {
+    margin-top: -1.8rem;
+    margin-bottom: 0.8rem;
+    margin-left: -0.6rem;
+    font-family: "Bungee Inline", sans-serif;
+    font-size: 1rem;
+    color: #1f1f1f;
+    text-shadow: 2px 2px 1px rgba(36, 36, 36, 0.418);
+    letter-spacing: 0.4em;
+    padding: 0em 0em;
+    font-weight: 800;
+}
+
+
+.blogtag {
+    margin-top: -1.8rem;
+    margin-bottom: 0.8rem;
+    margin-left: -0.6rem;
+    font-family: "Bungee Inline", sans-serif;
+    font-size: 1rem;
+    color: #1f1f1f;
+    text-shadow: 2px 2px 1px rgba(36, 36, 36, 0.418);
+    letter-spacing: 0.5em;
+    padding: 0em 0em;
+    font-weight: 700;
+}
+
+.contag {
+    margin-top: -1.7rem;
+    margin-bottom: 0.8rem;
+    margin-left: -0.9rem;
+    font-family: "Bungee Inline", sans-serif;
+    font-size: 1rem;
+    color: #1f1f1f;
+    text-shadow: 2px 2px 1px rgba(36, 36, 36, 0.418);
+    letter-spacing: 0.3em;
+    padding: 0em 0em;
+    font-weight: 700;
+}
+
+
+
+
+
+
+
+    /* Smooth scrolling */
+    html {
+        scroll-behavior: smooth;
+    }
+
+    .polaroid-table th,
+    .polaroid-table td {
+        padding: 0.5rem 0.3rem;
+        font-size: 0.85rem;
+    }
+
+    .polaroid::before {
+        background-size: 75%;
+        position: absolute;
+        top: -25px;
+        left: -10px;
+
+    }
+
+}
+
+
+/* ====== DESKTOP RESPONSIVE SECTION ====== */
+
+@media (min-width: 1024px) {
+    .header-container {
+        height: 300px;
+        margin-bottom: -50px; /* Keep this negative margin */
+    }
+    
+    .content-wrapper {
+        padding: 0px 40px 40px 40px; /* Add some top padding back for desktop */
+    }
+    
+    .intrusive-frame {
+        top: 0px; /* Keep this at 0 like mobile */
+       /* border: 15px solid;  Same border width as mobile for consistency */
+        
+    }
+
+    .sidebar {
+        transform: translateX(0);
+        position: fixed;
+    }
+
+    .main-container {
+        margin-left: 280px;
+    }
+
+    .overlay {
+        display: none;
+    }
+}
+    

@@ -1,0 +1,164 @@
+@media (max-width: 768px) {
+    .header-container {
+        height: 200px; /* Smaller mobile header */
+        margin-bottom: -30px; /* Much smaller negative margin */
+    }
+
+    .top-bar {
+        padding: 1rem 2rem;
+    }
+    
+    .content-wrapper {
+        padding: 0px 20px 20px 20px; /* Reduced top padding to match desktop approach */
+    }
+
+    .content-body {
+        padding: 3rem 2rem;
+    }
+    
+    .intrusive-frame {
+        border-width: 15px; /* Thinner border for mobile */
+        border-image-slice: 15 15 15 15;
+        top: 0px; /* Same as desktop - no negative intrusion needed */
+        left: 10px;
+        right: 10px;
+    }
+
+
+
+    /*Oh wow. We can copy any class property over here and tune it for mobile. That's responsive mayng. I think we can delete stuff we haven't edited. */
+    /*This is all my adaptive sizes for this moobile class.*/
+    .bsc-p {
+        display: inline-block;
+        margin-top: 1rem;
+        font-family: "Bungee Inline", sans-serif;
+        color: #333333;
+        font-size: 0.9rem;
+    
+    }
+
+    .weathtag { 
+        margin-top: -1.8rem;
+        margin-bottom: 0.8rem;
+        margin-left: -0.6rem;
+        font-family: "Bungee Inline", sans-serif;
+        font-size: 1rem;
+        color: #1f1f1f;
+        text-shadow: 1px 1px 0.5px rgba(36, 36, 36, 0.5);
+        letter-spacing: 0.3em; 
+        font-weight: 700;  
+}
+
+
+    .tidestag {
+        margin-top: -1.8rem;
+        margin-bottom: 0.8rem;
+        margin-left: -0.6rem;
+        font-family: "Bungee Inline", sans-serif;
+        font-size: 1rem;
+        color: #1f1f1f;
+        text-shadow: 1px 1px 0.5px rgba(36, 36, 36, 0.5);
+        letter-spacing: 0.4em;
+        padding: 0em 0em;
+        font-weight: 700;
+}
+
+.roadstag {
+    margin-top: -1.8rem;
+    margin-bottom: 0.8rem;
+    margin-left: -0.6rem;
+    font-family: "Bungee Inline", sans-serif;
+    font-size: 1rem;
+    color: #1f1f1f;
+    text-shadow: 2px 2px 1px rgba(36, 36, 36, 0.418);
+    letter-spacing: 0.4em;
+    padding: 0em 0em;
+    font-weight: 800;
+}
+
+
+.blogtag {
+    margin-top: -1.8rem;
+    margin-bottom: 0.8rem;
+    margin-left: -0.6rem;
+    font-family: "Bungee Inline", sans-serif;
+    font-size: 1rem;
+    color: #1f1f1f;
+    text-shadow: 2px 2px 1px rgba(36, 36, 36, 0.418);
+    letter-spacing: 0.5em;
+    padding: 0em 0em;
+    font-weight: 700;
+}
+
+.contag {
+    margin-top: -1.7rem;
+    margin-bottom: 0.8rem;
+    margin-left: -0.9rem;
+    font-family: "Bungee Inline", sans-serif;
+    font-size: 1rem;
+    color: #1f1f1f;
+    text-shadow: 2px 2px 1px rgba(36, 36, 36, 0.418);
+    letter-spacing: 0.3em;
+    padding: 0em 0em;
+    font-weight: 700;
+}
+
+
+
+
+
+
+
+    /* Smooth scrolling */
+    html {
+        scroll-behavior: smooth;
+    }
+
+    .polaroid-table th,
+    .polaroid-table td {
+        padding: 0.5rem 0.3rem;
+        font-size: 0.85rem;
+    }
+
+    .polaroid::before {
+        background-size: 75%;
+        position: absolute;
+        top: -25px;
+        left: -10px;
+
+    }
+
+}
+
+
+/* ====== DESKTOP RESPONSIVE SECTION ====== */
+
+@media (min-width: 1024px) {
+    .header-container {
+        height: 300px;
+        margin-bottom: -50px; /* Keep this negative margin */
+    }
+    
+    .content-wrapper {
+        padding: 0px 40px 40px 40px; /* Add some top padding back for desktop */
+    }
+    
+    .intrusive-frame {
+        top: 0px; /* Keep this at 0 like mobile */
+       /* border: 15px solid;  Same border width as mobile for consistency */
+        
+    }
+
+    .sidebar {
+        transform: translateX(0);
+        position: fixed;
+    }
+
+    .main-container {
+        margin-left: 280px;
+    }
+
+    .overlay {
+        display: none;
+    }
+}

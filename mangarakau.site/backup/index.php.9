@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mangarakau Site!</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="favicon.png">   
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Train+One&family=Bungee+Inline&family=Bitcount+Prop+Single+Ink:wght@100..900&family=Codystar:wght@300;400&family=Cabin+Sketch:wght@400;700&family=Expletus+Sans:ital,wght@0,400..700;1,400..700&family=Luxurious+Roman&family=Major+Mono+Display&family=Monoton&display=swap');
+</style>
+</head>
+<body>
+
+
+
+
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="airis_mini.webp" alt="Header Image">
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home"><span class="hme-nav">HOME</span></a></li>
+            <li><a href="#weather"><span class="wthr-nav">WEATHER</span></a></li>
+            <li><a href="#tides"><span class="tides-nav">TIDES</span></a></li>
+            <li><a href="#roads"><span class="roads-nav">ROADS</span></a></li>
+            <li><a href="#blog"><span class="blog-nav">BLOG</span></a></li>
+            <li><a href="#contact"><span class="con-nav">CONTACT</span></a></li>
+        </ul>
+    </nav>
+
+    <!-- Overlay for mobile -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                ☰
+            </button>
+            <div class="logo">Mangarakau</div> <!--put a date thing here if it's possible so it says Mangarakau - Date - time -->
+        </header>
+
+
+        
+        <!-- Replace your <main class="content"> section with this: -->
+
+<main class="content">
+    <!-- Header container OUTSIDE content-wrapper -->
+    <div class="header-container"></div>
+    <div class="content-wrapper">
+
+        
+        <!-- THE INTRUSIVE FRAME -->
+        <div class="intrusive-frame"></div>
+        
+        
+        
+        <!-- ALL sections go inside ONE content-sections wrapper -->
+        <div class="content-sections">
+            
+            
+
+            <!-- Home section -->
+            <section class="content-section" id="home">
+                <div class="polaroid">
+                    <div class="card-content">
+                        <span class="mangtag">Mangarakau Site:</span><br>
+                        <span class="bsc-p">Information hub for locals. Under construction. Weather, tides, road conditions, a blog and more. Stay tuned.</span>
+                        <p>-</p>
+                        <p>-</p>
+                        <p>-</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Weather section -->
+            <section class="content-section" id="weather">
+                <div class="polaroid">
+                    <div class="card-content">
+                        <p class="weathtag">Weather:</p><br>
+                        <span class="bsc-p"><span class="bold">07:00 - 28/09/25 |</span> Intermittent showers still coming up from the south-south west.</span>
+                        <span class="bsc-p"><span class="bold">12:00 - 28/09/26 |</span> Possible showers after lunch.</span>
+                        <span class="bsc-p"><span class="bold">21:00 - 28/09/25 |</span> Some heavy rain possible overnight.</span><br>
+                        <br>
+                        <span class="bsc-p"><span class="bold">07:00 - 29/09/25 |</span> Still heavy rain from last night. Maybe clearing after lunch.</span>
+                        <span class="bsc-p"><span class="bold">12:00 - 29/09/25 |</span> Possibly clearing, looking decent for rest of the day.</span>
+                        <span class="bsc-p"><span class="bold">21:00 - 29/09/25 |</span> Clear night forecast.</span><br>
+                        <br>
+                        <span class="bsc-p"><span class="bold">07:00 - 30/09/25 |</span> Due to be clear morning.</span>
+                        <span class="bsc-p"><span class="bold">12:00 - 30/09/25 |</span> Possibly rain approaching around evening.</span>
+                        <span class="bsc-p"><span class="bold">21:00 - 30/09/25 |</span> Looks like heavy rain forecast overnight.</span><br>
+                        <br>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tides section -->
+            <section class="content-section" id="tides">
+                <div class="polaroid">
+                    <div class="card-content">
+                        <p class="tidestag">Tides:</p><br>
+        
+                        <div class="table-controls">
+                            <button class="nav-button" id="prevBtn">◀ Previous</button>
+                            <span class="page-info" id="pageInfo">Page 1 of 3</span>
+                            <button class="nav-button" id="nextBtn">Next ▶</button>
+                        </div>
+
+                        <table class="polaroid-table" id="dataTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>High</th>
+                                    <th>Low</th>
+                                    <th>High</th>
+                                    <th>Low</th>
+                                    <th>High</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody">
+                                <!-- Data will be inserted here by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Roads section -->
+            <section class="content-section" id="roads">
+                <div class="polaroid">
+                    <div class="card-content">
+                        <p class="roadstag">Roads:</p><br>
+                        <p>More content.</p>
+                        <p>More content.</p>
+                        <p>More content.</p>
+                        <p>More content.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Blog section -->
+            <section class="content-section" id="blog">
+                <div class="polaroid">
+                    <div class="card-content">
+                        <p class="blogtag">Blog:</p><br>
+                        <p>More content.</p>
+                        <p>More content.</p>
+                        <p>More content.</p>
+                        <p>More content.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact section -->
+            <section class="content-section" id="contact">
+                <div class="polaroid">
+                    <div class="card-content">
+                        <p class="contag">Contact:</p><br>
+                        <span class="bsc-p">Contact Details to come:</span><br>
+                        <span class="bsc-p">-</span><br>
+                        <span class="bsc-p">-</span><br>
+                        <span class="bsc-p">-</span><br>
+                        <span class="bsc-p">-</span><br>
+                    </div>
+                </div>
+            </section>
+        </div>            
+        </div>   
+        </div> <!-- End content-sections -->
+    </div> <!-- End content-wrapper -->
+</main>
+</div>
+
+
+<script src="main.js"></script>
+<script src="tides.js"></script>
+    
+</body>
+</html>
